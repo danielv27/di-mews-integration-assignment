@@ -4,7 +4,7 @@ namespace App\Pms;
 
 use App\Pms\Contracts\PmsApi;
 use App\Pms\Services\LegacyPmsApi;
-use App\Services\MewsPmsApi;
+use App\Pms\Services\MewsPmsApi;
 use InvalidArgumentException;
 
 class PmsApiFactory
@@ -12,8 +12,8 @@ class PmsApiFactory
     public function make(string $provider): PmsApi
     {
         return match ($provider) {
-            'legacy' => new LegacyPmsApi,
             'mews' => new MewsPmsApi,
+            'legacy' => new LegacyPmsApi,
             default => throw new InvalidArgumentException("Unsupported PMS provider: {$provider}"),
         };
     }
