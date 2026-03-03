@@ -86,6 +86,6 @@ class MewsPmsApi implements PmsApi
             throw new Exception('Mews API request failed: '.$response->body());
         }
 
-        return $response->json();
+        return $response;
     }
 }
